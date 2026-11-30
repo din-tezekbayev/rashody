@@ -233,6 +233,39 @@ byId("open-expense").addEventListener("click", () => {
 });
 expenseForm.addEventListener("input", () => { expenseDraft = true; updateExpenseForm(); });
 expenseForm.addEventListener("change", () => { expenseDraft = true; updateExpenseForm(); });
+
+function formatAmountField(input) {
+  const value = input.value;
+  const raw = value.replace(/[ \u00a0\u202f]/g, "");
+  if (!/^\d*(?:[.,]\d*)?$/.test(raw)) return;
+  const formatted = raw.replace(/^(\d+)/, (whole) => whole.replace(/\B(?=(\d{3})+(?!\d))/g, " "));
+  const position = value.slice(0, input.selectionStart).replace(/[ \u00a0\u202f]/g, "").length;
+  let cursor = 0;
+  let count = 0;
+  while (cursor < formatted.length && count < position) {
+    if (formatted[cursor] !== " ") count++;
+    cursor++;
+  }
+  input.value = formatted;
+  input.setSelectionRange(cursor, cursor);
+}
+
+for (const input of [byId("amount"), byId("budget-limit")]) {
+  input.addEventListener("beforeinput", (event) => {
+    if (input.selectionStart !== input.selectionEnd) return;
+    const cursor = input.selectionStart;
+    if (event.inputType === "deleteContentBackward" && input.value[cursor - 1] === " ") {
+      event.preventDefault();
+      input.setRangeText("", cursor - 2, cursor, "start");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    } else if (event.inputType === "deleteContentForward" && input.value[cursor] === " ") {
+      event.preventDefault();
+      input.setRangeText("", cursor, cursor + 2, "start");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+  input.addEventListener("input", () => formatAmountField(input));
+}
 byId("show-expense").addEventListener("click", () => {
   selectedCategory = "";
   appliedPeriod = { from: "", to: "", label: "Все даты" };
@@ -248,7 +281,7 @@ function openBudget(category) {
   const amount = data.budgets.find((budget) => budget.month === form.dataset.month && budget.category === category)?.amount;
   byId("budget-category-name").textContent = category;
   byId("budget-current").textContent = `Текущий лимит: ${amount === undefined ? "Не задан" : money(amount, "KZT")}`;
-  byId("budget-limit").value = amount === undefined ? "" : String(amount);
+  byId("budget-limit").value = amount === undefined ? "" : money(amount, "KZT").replace(" ₸", "");
   fieldError("budget-limit", "");
   form.querySelectorAll("input, button").forEach((field) => { field.disabled = !storageReadable; });
   byId("remove-budget").disabled = !storageReadable || amount === undefined;

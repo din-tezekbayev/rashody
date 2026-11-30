@@ -532,10 +532,10 @@
       localStorage.getItem("rashody") === null, `Готовый цвет ${color} обновляет только превью`);
   }
   categoryForm.querySelector('[value="#137333"]').click();
-  check(byId("category-preview-name").textContent === "Спорт и отдых" && byId("amount").value === "2500",
+  check(byId("category-preview-name").textContent === "Спорт и отдых" && byId("amount").value === "2 500",
     "Превью нормализует имя, ввод траты не меняется");
   byId("category-back").click();
-  check(!expenseForm.hidden && categoryForm.hidden && byId("amount").value === "2500" &&
+  check(!expenseForm.hidden && categoryForm.hidden && byId("amount").value === "2 500" &&
     byId("comment").value === "Черновик перед категорией" && byId("date").value === daysAgo(2) && byId("expense-details").open &&
     document.activeElement === byId("new-category-toggle") && data.categories.length === 3 && data.expenses.length === 0,
     "Назад сохраняет все поля и раскрытие траты без скрытого создания");
@@ -546,12 +546,12 @@
   check(data.expenses.length === 0, "Скрытая форма траты не отправляется из редактора категории");
   byId("expense-dialog").close();
   openEntry();
-  check(categoryForm.hidden && byId("amount").value === "2500", "Повторный плюс открывает трату после закрытия редактора");
+  check(categoryForm.hidden && byId("amount").value === "2 500", "Повторный плюс открывает трату после закрытия редактора");
   byId("new-category-toggle").click();
   check(categoryPreviewColor === "#137333" && byId("new-category").value.includes("Спорт"), "Черновик категории переживает закрытие всей панели");
   byId("save-category").click();
   check(categoryForm.hidden && !expenseForm.hidden && byId("category").value === "Спорт и отдых" &&
-    byId("amount").value === "2500" && byId("comment").value === "Черновик перед категорией" && data.expenses.length === 0 &&
+    byId("amount").value === "2 500" && byId("comment").value === "Черновик перед категорией" && data.expenses.length === 0 &&
     data.categoryStyles.length === 1 && data.categoryStyles[0].color === "#137333" && data.categoryStyles[0].icon === "tag" &&
     !categoryDraftStarted && document.activeElement === byId("amount"), "Имя, цвет и Метка сохраняются атомарно, возврат к прежней трате");
   byId("save-category").click();
