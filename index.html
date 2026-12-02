@@ -17,6 +17,7 @@
       --color-on-surface: #202124;
       --color-on-surface-variant: #5f6368;
       --color-outline: #74777c;
+      --color-outline-variant: #e5e6e8;
       --color-error: #b3261e;
       --color-on-error: #ffffff;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -39,29 +40,29 @@
     </header>
 
     <p id="storage-error" class="error" role="alert" hidden></p>
-    <section class="budget-section" aria-labelledby="budget-heading">
+    <section class="budget-section rounded-lg bg-surface p-4 min-[600px]:p-6" aria-labelledby="budget-heading">
       <h2 id="budget-heading">Бюджет месяца</h2>
-      <p id="budget-month"></p>
-      <div id="budget-overview" aria-live="polite">
-        <p id="budget-spent" class="budget-spent"><span class="visually-hidden">Потрачено: </span><output id="month-total">0 ₸</output></p>
-        <p id="budget-total"></p>
-        <p id="budget-remaining" class="budget-remaining"></p>
+      <p id="budget-month" class="mt-1 text-sm text-on-surface-variant"></p>
+      <div id="budget-overview" class="tabular-nums [overflow-wrap:anywhere]" aria-live="polite">
+        <p id="budget-spent" class="budget-spent mt-3 mb-2 text-[32px] leading-tight font-bold"><span class="visually-hidden">Потрачено: </span><output id="month-total">0 ₸</output></p>
+        <p id="budget-total" class="text-sm"></p>
+        <p id="budget-remaining" class="budget-remaining text-sm font-[650]"></p>
         <p id="budget-missing" class="budget-note" hidden>Есть категории без лимита</p>
       </div>
-      <p class="budget-note usd-note"><output id="month-total-usd">0,00 $</output> · не входит в бюджет</p>
-      <h3 class="categories-heading">По категориям</h3>
+      <p class="mt-2 text-sm text-on-surface-variant"><output id="month-total-usd">0,00 $</output> · не входит в бюджет</p>
+      <h3 class="mt-6 mb-1 text-base">По категориям</h3>
       <div id="budget-list"></div>
       <button id="budget-more" class="secondary" type="button" aria-expanded="false" aria-controls="budget-list" hidden></button>
-      <p id="budget-status" role="status"></p>
+      <p id="budget-status" class="mt-2 text-sm text-on-surface-variant empty:hidden" role="status"></p>
     </section>
     <template id="budget-row">
-      <div class="budget-row">
+      <div class="budget-row grid grid-cols-[32px_minmax(0,1fr)_48px] items-start gap-2 py-2 [&amp;+_.budget-row]:border-t [&amp;+_.budget-row]:border-outline-variant">
         <span class="category-icon" aria-hidden="true"></span>
-        <div class="budget-details">
-          <h3></h3>
-          <p class="budget-ratio"></p>
+        <div class="budget-details min-w-0 tabular-nums">
+          <h3 class="text-base leading-tight font-semibold [overflow-wrap:anywhere]"></h3>
+          <p class="budget-ratio text-sm leading-[1.4] text-on-surface-variant [overflow-wrap:anywhere]"></p>
           <span class="budget-meter" role="meter" aria-valuemin="0" aria-valuemax="100"><span></span></span>
-          <p class="budget-remaining"></p>
+          <p class="budget-remaining text-sm leading-[1.4] text-on-surface-variant [overflow-wrap:anywhere]"></p>
         </div>
         <button type="button" class="icon-button edit-limit">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15z"/></svg>
@@ -69,27 +70,27 @@
       </div>
     </template>
 
-    <div class="activity-column">
-    <section class="report-section" aria-labelledby="report-heading">
+    <div class="activity-column min-w-0">
+    <section class="report-section mt-6 rounded-lg bg-surface p-4 min-[600px]:p-6 min-[1024px]:mt-0" aria-labelledby="report-heading">
       <h2 id="report-heading">Отчёт за месяц</h2>
       <p id="report-month" class="budget-note"></p>
-      <p class="report-totals" aria-live="polite">Итого: <output id="report-total">0 ₸</output> · <output id="report-total-usd">0,00 $</output></p>
+      <p class="mt-3 font-[650] tabular-nums [overflow-wrap:anywhere]" aria-live="polite">Итого: <output id="report-total">0 ₸</output> · <output id="report-total-usd">0,00 $</output></p>
       <p id="report-empty" class="budget-note" hidden>За этот месяц трат нет</p>
-      <div id="report-categories" aria-live="polite"></div>
-      <div class="report-comparison" aria-live="polite">
-        <h3>Сравнение с прошлым месяцем</h3>
+      <div id="report-categories" class="[&amp;_h3]:mt-4 [&amp;_h3]:text-base [&amp;_ol]:mt-2 [&amp;_ol]:list-decimal [&amp;_ol]:pl-6 [&amp;_ol]:[overflow-wrap:anywhere]" aria-live="polite"></div>
+      <div class="mt-4 tabular-nums [overflow-wrap:anywhere]" aria-live="polite">
+        <h3 class="text-base">Сравнение с прошлым месяцем</h3>
         <p id="report-previous-month" class="budget-note"></p>
         <p id="report-compare-kzt"></p>
         <p id="report-compare-usd"></p>
       </div>
-      <button id="copy-report" class="secondary" type="button">Скопировать отчёт</button>
+      <button id="copy-report" class="secondary mt-4" type="button">Скопировать отчёт</button>
       <p id="copy-report-status" class="budget-note" role="status"></p>
-      <div id="copy-report-fallback" class="field" hidden>
+      <div id="copy-report-fallback" class="field mt-3" hidden>
         <label for="report-text">Скопируйте текст вручную</label>
         <textarea id="report-text" rows="8" readonly></textarea>
       </div>
     </section>
-    <section class="history-section" aria-labelledby="history-heading">
+    <section class="history-section mt-6 rounded-lg bg-surface p-4 min-[600px]:p-6" aria-labelledby="history-heading">
       <div class="section-header">
         <h2 id="history-heading">Список трат</h2>
         <div class="period-controls">
@@ -109,8 +110,8 @@
       <p id="period-summary" aria-live="polite" hidden>Итог списка:
         <output id="period-total">0 ₸</output><span id="period-usd"> · <output id="period-total-usd">0,00 $</output></span>
       </p>
-      <p id="empty-state">Пока нет трат</p>
-      <ul id="expense-list" aria-label="Траты"></ul>
+      <p id="empty-state" class="px-2 py-8 text-center text-on-surface-variant">Пока нет трат</p>
+      <ul id="expense-list" class="mt-4 list-none p-0 [&amp;_.expense]:grid [&amp;_.expense]:grid-cols-[32px_minmax(0,1fr)_minmax(0,auto)] [&amp;_.expense]:items-start [&amp;_.expense]:gap-3 [&amp;_.expense]:py-4 [&amp;_.expense+_.expense]:border-t [&amp;_.expense+_.expense]:border-outline-variant [&amp;_.expense-details]:min-w-0 [&amp;_.expense-category]:font-semibold [&amp;_.expense-category]:[overflow-wrap:anywhere] [&amp;_.expense-amount]:max-w-[18ch] [&amp;_.expense-amount]:text-right [&amp;_.expense-amount]:font-[650] [&amp;_.expense-amount]:tabular-nums [&amp;_.expense-amount]:[overflow-wrap:anywhere] [&amp;_.expense-date]:text-sm [&amp;_.expense-date]:text-on-surface-variant [&amp;_.expense-comment]:text-sm [&amp;_.expense-comment]:text-on-surface-variant [&amp;_.expense-comment]:whitespace-pre-wrap [&amp;_.expense-comment]:[overflow-wrap:anywhere]" aria-label="Траты"></ul>
     </section>
     </div>
     <footer>Данные сохраняются в этом браузере.</footer>
