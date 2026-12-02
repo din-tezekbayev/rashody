@@ -32,7 +32,7 @@
   </style>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="[&amp;_label]:mb-2 [&amp;_label]:block [&amp;_label]:text-sm [&amp;_label]:font-semibold [&amp;_input]:min-h-12 [&amp;_select]:min-h-12 [&amp;_textarea]:min-h-12 [&amp;_input]:w-full [&amp;_select]:w-full [&amp;_textarea]:w-full [&amp;_input]:min-w-0 [&amp;_select]:min-w-0 [&amp;_textarea]:min-w-0 [&amp;_input]:rounded-md [&amp;_select]:rounded-md [&amp;_textarea]:rounded-md [&amp;_input]:border [&amp;_select]:border [&amp;_textarea]:border [&amp;_input]:border-outline [&amp;_select]:border-outline [&amp;_textarea]:border-outline [&amp;_input]:bg-surface [&amp;_select]:bg-surface [&amp;_textarea]:bg-surface [&amp;_input]:px-3 [&amp;_select]:px-3 [&amp;_textarea]:px-3 [&amp;_input]:py-2.5 [&amp;_select]:py-2.5 [&amp;_textarea]:py-2.5 [&amp;_input]:font-[inherit] [&amp;_select]:font-[inherit] [&amp;_textarea]:font-[inherit] [&amp;_input]:text-on-surface [&amp;_select]:text-on-surface [&amp;_textarea]:text-on-surface [&amp;_input::placeholder]:text-on-surface-variant [&amp;_textarea::placeholder]:text-on-surface-variant [&amp;_input[type=date]]:appearance-none [&amp;_textarea]:block [&amp;_textarea]:resize-y">
   <main>
     <header class="mb-6 min-[600px]:flex min-[600px]:items-baseline min-[600px]:justify-between min-[1024px]:col-span-full">
       <h1 class="text-[28px] font-bold tracking-[-0.5px] text-on-surface">Расходы</h1>
@@ -85,7 +85,7 @@
       </div>
       <button id="copy-report" class="secondary mt-4" type="button">Скопировать отчёт</button>
       <p id="copy-report-status" class="budget-note" role="status"></p>
-      <div id="copy-report-fallback" class="field mt-3" hidden>
+      <div id="copy-report-fallback" class="field mt-3 min-w-0" hidden>
         <label for="report-text">Скопируйте текст вручную</label>
         <textarea id="report-text" rows="8" readonly></textarea>
       </div>
@@ -121,8 +121,8 @@
     <p id="save-status" role="status"></p>
     <button id="show-expense" class="secondary" type="button" hidden>Показать</button>
   </div>
-  <dialog id="expense-dialog" class="modal" aria-labelledby="entry-heading">
-    <header class="modal-header">
+  <dialog id="expense-dialog" class="modal m-auto" aria-labelledby="entry-heading">
+    <header class="modal-header flex shrink-0 items-center justify-between gap-2 pt-4 pr-4 pl-6 [@media(max-width:600px)]:relative [@media(max-width:600px)]:pt-5 [@media(max-width:600px)]:touch-none [&amp;_h2]:min-w-0 [&amp;_h2]:[overflow-wrap:anywhere]">
       <span class="sheet-handle" aria-hidden="true"></span>
       <button id="category-back" class="icon-button" type="button" aria-label="Назад к трате" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
@@ -132,17 +132,17 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
       </button>
     </header>
-    <form id="expense-form" autocomplete="off" novalidate>
+    <form id="expense-form" class="min-h-0 overflow-y-auto overscroll-contain px-6 pt-2 pb-6" autocomplete="off" novalidate>
       <p id="expense-storage-error" class="error" role="alert" hidden></p>
-      <div class="field">
+      <div class="field min-w-0">
         <label for="amount">Сумма</label>
-        <div class="amount-input">
+        <div class="amount-input relative">
           <input id="amount" name="amount" type="text" inputmode="numeric" placeholder="5 000" required aria-describedby="amount-error" autofocus>
           <span id="amount-symbol" aria-hidden="true">₸</span>
         </div>
         <p id="amount-error" class="error" hidden></p>
       </div>
-      <div class="field entry-category-field">
+      <div class="field entry-category-field min-w-0">
         <p id="entry-category-label">Категория: <output id="entry-category-name"></output></p>
         <input id="category" name="category" type="hidden">
         <div id="entry-categories" class="category-chips" role="group" aria-labelledby="entry-category-label" aria-describedby="category-error"></div>
@@ -152,15 +152,15 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         <span>Новая категория</span>
       </button>
-      <details id="expense-details">
-        <summary><span>Дополнительно</span><span id="entry-meta"></span></summary>
-        <div class="form-grid">
-          <div class="field">
+      <details id="expense-details" class="mt-2">
+        <summary class="min-h-12 w-fit cursor-pointer py-3 text-primary"><span>Дополнительно</span><span id="entry-meta"></span></summary>
+        <div class="form-grid grid gap-4 min-[600px]:grid-cols-2">
+          <div class="field min-w-0">
             <label for="date">Дата</label>
             <input id="date" name="date" type="date" required aria-describedby="date-error">
             <p id="date-error" class="error" hidden></p>
           </div>
-          <div class="field">
+          <div class="field min-w-0">
             <label for="currency">Валюта</label>
             <select id="currency" name="currency" aria-describedby="currency-error">
               <option value="KZT">₸ — тенге</option>
@@ -169,13 +169,13 @@
             <p id="currency-error" class="error" hidden></p>
           </div>
         </div>
-        <div class="field comment-field">
+        <div class="field mt-2 min-w-0">
           <label for="comment">Комментарий <span class="optional">необязательно</span></label>
           <textarea id="comment" name="comment" rows="2" placeholder="На что потратили?"></textarea>
         </div>
       </details>
     </form>
-    <form id="category-details" class="category-editor" autocomplete="off" novalidate hidden>
+    <form id="category-details" class="category-editor min-h-0 overflow-y-auto overscroll-contain px-6 pt-2 pb-6" autocomplete="off" novalidate hidden>
       <p id="category-draft-note" class="budget-note" hidden>Черновик категории</p>
       <p id="category-storage-error" class="error" role="alert" hidden></p>
       <div id="category-preview" class="category-preview" aria-label="Предпросмотр оформления">
@@ -183,7 +183,7 @@
         <div class="preview-heading"><span id="category-preview-icon"></span><span id="category-preview-name" class="preview-label">Название категории</span></div>
         <span class="budget-meter" aria-hidden="true" style="--progress: 60%"><span></span></span>
       </div>
-      <div class="field">
+      <div class="field min-w-0">
         <label for="new-category">Название</label>
         <input id="new-category" name="category-name" type="text" required aria-describedby="new-category-help new-category-error">
         <p id="new-category-help" class="budget-note">До 40 символов</p>
@@ -198,12 +198,12 @@
           <input id="category-color-custom" type="radio" name="category-color" value="custom">
           <span>Свой цвет</span>
         </label>
-        <div id="category-custom-color" class="form-grid" hidden>
-          <div class="field">
+        <div id="category-custom-color" class="form-grid grid gap-4 min-[600px]:grid-cols-2" hidden>
+          <div class="field min-w-0">
             <label for="category-color-picker">Выбрать цвет</label>
             <input id="category-color-picker" type="color" value="#1967D2">
           </div>
-          <div class="field">
+          <div class="field min-w-0">
             <label for="category-hex">HEX</label>
             <input id="category-hex" type="text" value="#1967D2" spellcheck="false" autocapitalize="characters" aria-describedby="category-hex-help category-hex-error">
             <p id="category-hex-help" class="budget-note">Например, #1967D2</p>
@@ -228,18 +228,18 @@
       <button id="save-category" type="submit" form="category-details" hidden>Создать</button>
     </div>
   </dialog>
-  <dialog id="budget-dialog" class="modal" aria-labelledby="budget-dialog-title budget-category-name">
-    <header class="modal-header">
+  <dialog id="budget-dialog" class="modal m-auto" aria-labelledby="budget-dialog-title budget-category-name">
+    <header class="modal-header flex shrink-0 items-center justify-between gap-2 pt-4 pr-4 pl-6 [@media(max-width:600px)]:relative [@media(max-width:600px)]:pt-5 [@media(max-width:600px)]:touch-none [&amp;_h2]:min-w-0 [&amp;_h2]:[overflow-wrap:anywhere]">
       <span class="sheet-handle" aria-hidden="true"></span>
       <h2 id="budget-dialog-title">Лимит категории</h2>
       <button type="button" class="icon-button" data-close aria-label="Закрыть">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
       </button>
     </header>
-    <form id="budget-form" novalidate>
+    <form id="budget-form" class="min-h-0 overflow-y-auto overscroll-contain px-6 pt-2 pb-6" novalidate>
       <p id="budget-category-name"></p>
       <p id="budget-current" class="budget-note"></p>
-      <div class="field">
+      <div class="field min-w-0">
         <label for="budget-limit">Лимит на месяц, ₸</label>
         <input id="budget-limit" type="text" inputmode="numeric" placeholder="20 000" required aria-describedby="budget-limit-error" autofocus>
         <p id="budget-limit-error" class="error" role="alert" hidden></p>
@@ -250,15 +250,15 @@
       <button id="budget-save" type="submit" form="budget-form">Сохранить</button>
     </div>
   </dialog>
-  <dialog id="period-dialog" class="modal" aria-labelledby="period-dialog-title">
-    <header class="modal-header">
+  <dialog id="period-dialog" class="modal m-auto" aria-labelledby="period-dialog-title">
+    <header class="modal-header flex shrink-0 items-center justify-between gap-2 pt-4 pr-4 pl-6 [@media(max-width:600px)]:relative [@media(max-width:600px)]:pt-5 [@media(max-width:600px)]:touch-none [&amp;_h2]:min-w-0 [&amp;_h2]:[overflow-wrap:anywhere]">
       <span class="sheet-handle" aria-hidden="true"></span>
       <h2 id="period-dialog-title">Период трат</h2>
       <button type="button" class="icon-button" data-close aria-label="Закрыть">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
       </button>
     </header>
-    <form id="period-form" novalidate>
+    <form id="period-form" class="min-h-0 overflow-y-auto overscroll-contain px-6 pt-2 pb-6" novalidate>
       <div class="quick-periods" role="group" aria-label="Быстрый выбор периода">
         <button type="button" class="secondary" data-days="1" autofocus>Сегодня</button>
         <button type="button" class="secondary" data-days="7">7 дней</button>
@@ -268,11 +268,11 @@
       </div>
       <h3 class="period-custom-heading">Свой период</h3>
       <div class="period-fields">
-        <div class="field">
+        <div class="field min-w-0">
           <label for="period-from">С</label>
           <input id="period-from" type="date" aria-describedby="period-error">
         </div>
-        <div class="field">
+        <div class="field min-w-0">
           <label for="period-to">По</label>
           <input id="period-to" type="date" aria-describedby="period-error">
         </div>
