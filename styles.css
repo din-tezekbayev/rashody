@@ -110,8 +110,6 @@ body:has(#save-notice:not([hidden])) main { padding-bottom: calc(264px + env(saf
   main { padding: 32px 24px calc(104px + env(safe-area-inset-bottom)); }
 }
 @media (min-width: 1024px) {
-  main { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 0 24px; align-items: start; }
-  #storage-error, footer, noscript { grid-column: 1 / -1; }
   .period-controls { align-items: stretch; }
   .period-controls .icon-button { align-self: center; }
 }
