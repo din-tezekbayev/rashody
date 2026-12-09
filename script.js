@@ -5,6 +5,30 @@ const initialCategories = ["Еда", "Транспорт", "Дом"];
 const byId = (id) => document.getElementById(id);
 const expenseForm = byId("expense-form");
 const categoryForm = byId("category-details");
+
+// Показывает приветствие по времени и случайный совет об учёте расходов.
+function showGreeting() {
+  const hour = new Date().getHours();
+  let greeting = "";
+  if (hour < 12) {
+    greeting = "Доброе утро";
+  } else if (hour < 18) {
+    greeting = "Добрый день";
+  } else {
+    greeting = "Добрый вечер";
+  }
+  const tips = [
+    "Записывайте траты сразу после покупки.",
+    "Проверяйте расходы по категориям.",
+    "Сохраняйте чеки для точного учёта.",
+    "Сравнивайте траты с бюджетом.",
+    "Записывайте даже небольшие покупки.",
+    "Раз в неделю открывайте отчёт за месяц."
+  ];
+  byId("greeting").textContent = greeting;
+  byId("daily-tip").textContent = `Совет дня: ${tips[Math.floor(Math.random() * tips.length)]}`;
+}
+
 let data = { categories: [...initialCategories], expenses: [], budgets: [] };
 let storageReadable = true;
 let budgetsExpanded = false;
@@ -1001,6 +1025,7 @@ document.querySelectorAll("[data-days]").forEach((button) => {
   });
 });
 
+showGreeting();
 renderCategoryPalette();
 load();
 renderCategories();
