@@ -122,6 +122,29 @@
       <ul id="expense-list" class="mt-4 list-none p-0 [&amp;_.expense]:grid [&amp;_.expense]:grid-cols-[32px_minmax(0,1fr)_minmax(0,auto)] [&amp;_.expense]:items-start [&amp;_.expense]:gap-3 [&amp;_.expense]:py-4 [&amp;_.expense+_.expense]:border-t [&amp;_.expense+_.expense]:border-outline-variant [&amp;_.expense-details]:min-w-0 [&amp;_.expense-category]:font-semibold [&amp;_.expense-category]:[overflow-wrap:anywhere] [&amp;_.expense-amount]:max-w-[18ch] [&amp;_.expense-amount]:text-right [&amp;_.expense-amount]:font-[650] [&amp;_.expense-amount]:tabular-nums [&amp;_.expense-amount]:[overflow-wrap:anywhere] [&amp;_.expense-date]:text-sm [&amp;_.expense-date]:text-on-surface-variant [&amp;_.expense-comment]:text-sm [&amp;_.expense-comment]:text-on-surface-variant [&amp;_.expense-comment]:whitespace-pre-wrap [&amp;_.expense-comment]:[overflow-wrap:anywhere]" aria-label="Траты"></ul>
     </section>
     </div>
+    <section class="mt-6 rounded-lg bg-surface p-4 min-[600px]:p-6 md:col-span-full" aria-labelledby="feedback-heading">
+      <h2 id="feedback-heading">Обратная связь</h2>
+      <form id="feedback-form" class="mt-4 grid gap-4" novalidate>
+        <div>
+          <label for="feedback-name">Имя</label>
+          <input id="feedback-name" name="name" type="text">
+        </div>
+        <div>
+          <label for="feedback-contact">E-mail</label>
+          <input id="feedback-contact" name="contact" type="text">
+        </div>
+        <div>
+          <label for="feedback-phone">Номер</label>
+          <input id="feedback-phone" name="phone" type="tel">
+        </div>
+        <div>
+          <label for="feedback-message">Сообщение</label>
+          <textarea id="feedback-message" name="message" rows="4"></textarea>
+        </div>
+        <button class="w-fit" type="submit">Отправить</button>
+      </form>
+      <p id="feedback-status" class="mt-4 text-primary empty:hidden" role="status"></p>
+    </section>
     <footer class="md:col-span-full">Данные сохраняются в этом браузере.</footer>
     <noscript class="md:col-span-full"><p class="error">Включите JavaScript, чтобы добавлять и просматривать траты.</p></noscript>
   </main>

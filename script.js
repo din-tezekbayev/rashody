@@ -878,6 +878,13 @@ function render() {
   }));
 }
 
+// Показывает подтверждение и очищает форму обратной связи.
+byId("feedback-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  byId("feedback-status").textContent = "Спасибо, сообщение получено";
+  event.currentTarget.reset();
+});
+
 expenseForm.addEventListener("submit", (event) => {
   event.preventDefault();
   if (expenseForm.hidden || !byId("expense-dialog").open || !storageReadable) return;
