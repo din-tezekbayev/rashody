@@ -132,7 +132,8 @@
         </div>
         <div>
           <label for="feedback-contact">E-mail</label>
-          <input id="feedback-contact" name="contact" type="text">
+          <input id="feedback-contact" name="contact" type="text" aria-describedby="feedback-contact-error">
+          <p id="feedback-contact-error" class="error" aria-live="polite"></p>
         </div>
         <div>
           <label for="feedback-phone">Номер</label>

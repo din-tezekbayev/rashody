@@ -878,15 +878,25 @@ function render() {
   }));
 }
 
-// Возвращает ошибку имени и фамилии или пустую строку.
+// Возвращает ошибку имени или пустую строку.
 function getFeedbackNameError() {
   const name = byId("feedback-name").value.trim();
-  if (!name) return "Введите имя и фамилию";
-  if (name.length > 100) return "Имя и фамилия — не более 100 символов";
+  if (!name) return "Введите имя";
+  if (name.length > 100) return "Имя — не более 100 символов";
   if (!/^[\p{Script=Latin}\p{Script=Cyrillic}]+(?:-[\p{Script=Latin}\p{Script=Cyrillic}]+)*(?: +[\p{Script=Latin}\p{Script=Cyrillic}]+(?:-[\p{Script=Latin}\p{Script=Cyrillic}]+)*)*$/u.test(name)) {
-    return "Введите имя и фамилию буквами. При необходимости используйте дефис";
+    return "Введите имя буквами. При необходимости используйте дефис";
   }
-  if (!name.includes(" ")) return "Введите имя и фамилию";
+  return "";
+}
+
+// Возвращает ошибку email или пустую строку.
+function getFeedbackContactError() {
+  const contact = byId("feedback-contact").value;
+  if (!contact.trim()) return "Введите email";
+  if (contact.length > 254) return "Email — не более 254 символов";
+  if (!/^[^\s@.]+(?:\.[^\s@.]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(contact)) {
+    return "Введите корректный email, например name@example.com";
+  }
   return "";
 }
 
@@ -898,16 +908,35 @@ byId("feedback-name").addEventListener("input", () => {
   }
 });
 
-// Проверяет имя и сохраняет ввод до готовности остальных проверок.
+// Убирает ошибку email после исправления поля.
+byId("feedback-contact").addEventListener("input", () => {
+  if (byId("feedback-contact-error").textContent && !getFeedbackContactError()) {
+    byId("feedback-contact-error").textContent = "";
+    byId("feedback-contact").removeAttribute("aria-invalid");
+  }
+});
+
+// Проверяет имя и email, сохраняя ввод до готовности остальных проверок.
 byId("feedback-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  const error = getFeedbackNameError();
-  byId("feedback-name-error").textContent = error;
-  if (error) {
+  const nameError = getFeedbackNameError();
+  const contactError = getFeedbackContactError();
+  byId("feedback-name-error").textContent = nameError;
+  byId("feedback-contact-error").textContent = contactError;
+  if (nameError) {
     byId("feedback-name").setAttribute("aria-invalid", "true");
-    byId("feedback-name").focus();
   } else {
     byId("feedback-name").removeAttribute("aria-invalid");
+  }
+  if (contactError) {
+    byId("feedback-contact").setAttribute("aria-invalid", "true");
+  } else {
+    byId("feedback-contact").removeAttribute("aria-invalid");
+  }
+  if (nameError) {
+    byId("feedback-name").focus();
+  } else if (contactError) {
+    byId("feedback-contact").focus();
   }
 });
 
