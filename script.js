@@ -900,6 +900,43 @@ function getFeedbackContactError() {
   return "";
 }
 
+// Возвращает ошибку телефона или пустую строку.
+function getFeedbackPhoneError() {
+  const phone = byId("feedback-phone").value.trim();
+  if (!phone || phone === "+") return "";
+  if (/[^\d+()\s]/.test(phone) || /\+/.test(phone.slice(1))) return "В номере разрешены только цифры";
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length > 11) return "В номере должно быть 11 цифр";
+  if (digits.length !== 11 || !digits.startsWith("7")) return "Введите номер полностью: +7 (777) 123 45 67";
+  return "";
+}
+
+// Форматирует цифры телефона и сохраняет положение курсора.
+function formatFeedbackPhone() {
+  const field = byId("feedback-phone");
+  const value = field.value;
+  if (/[^\d+()\s]/.test(value) || /\+/.test(value.slice(1))) return;
+  const digits = value.replace(/\D/g, "");
+  if (!digits) {
+    field.value = value.includes("+") ? "+" : "";
+    return;
+  }
+  const digitsBeforeCursor = value.slice(0, field.selectionStart).replace(/\D/g, "").length;
+  let formatted = `+${digits.slice(0, 1)}`;
+  if (digits.length > 1) formatted += ` (${digits.slice(1, 4)}`;
+  if (digits.length > 4) formatted += `) ${digits.slice(4, 7)}`;
+  if (digits.length > 7) formatted += ` ${digits.slice(7, 9)}`;
+  if (digits.length > 9) formatted += ` ${digits.slice(9)}`;
+  field.value = formatted;
+  let cursor = digitsBeforeCursor === 0 ? 1 : 0;
+  let counted = 0;
+  while (cursor < formatted.length && counted < digitsBeforeCursor) {
+    if (/\d/.test(formatted[cursor])) counted += 1;
+    cursor += 1;
+  }
+  field.setSelectionRange(cursor, cursor);
+}
+
 // Убирает ошибку имени после исправления поля.
 byId("feedback-name").addEventListener("input", () => {
   if (byId("feedback-name-error").textContent && !getFeedbackNameError()) {
@@ -916,13 +953,36 @@ byId("feedback-contact").addEventListener("input", () => {
   }
 });
 
-// Проверяет имя и email, сохраняя ввод до готовности остальных проверок.
+// Применяет маску и убирает ошибку после исправления телефона.
+byId("feedback-phone").addEventListener("input", () => {
+  const field = byId("feedback-phone");
+  const value = field.value;
+  const cursor = field.selectionStart;
+  const invalidCharacters = /[^\d+()\s]/.test(value);
+  if (invalidCharacters) {
+    field.value = value.replace(/[^\d+()\s]/g, "");
+    const cleanCursor = value.slice(0, cursor).replace(/[^\d+()\s]/g, "").length;
+    field.setSelectionRange(cleanCursor, cleanCursor);
+  }
+  formatFeedbackPhone();
+  if (invalidCharacters) {
+    byId("feedback-phone-error").textContent = "В номере разрешены только цифры";
+    field.setAttribute("aria-invalid", "true");
+  } else if (byId("feedback-phone-error").textContent && !getFeedbackPhoneError()) {
+    byId("feedback-phone-error").textContent = "";
+    field.removeAttribute("aria-invalid");
+  }
+});
+
+// Проверяет поля и сохраняет ввод до готовности остальных проверок.
 byId("feedback-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const nameError = getFeedbackNameError();
   const contactError = getFeedbackContactError();
+  const phoneError = getFeedbackPhoneError();
   byId("feedback-name-error").textContent = nameError;
   byId("feedback-contact-error").textContent = contactError;
+  byId("feedback-phone-error").textContent = phoneError;
   if (nameError) {
     byId("feedback-name").setAttribute("aria-invalid", "true");
   } else {
@@ -933,10 +993,17 @@ byId("feedback-form").addEventListener("submit", (event) => {
   } else {
     byId("feedback-contact").removeAttribute("aria-invalid");
   }
+  if (phoneError) {
+    byId("feedback-phone").setAttribute("aria-invalid", "true");
+  } else {
+    byId("feedback-phone").removeAttribute("aria-invalid");
+  }
   if (nameError) {
     byId("feedback-name").focus();
   } else if (contactError) {
     byId("feedback-contact").focus();
+  } else if (phoneError) {
+    byId("feedback-phone").focus();
   }
 });
 

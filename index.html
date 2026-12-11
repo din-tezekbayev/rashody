@@ -137,7 +137,8 @@
         </div>
         <div>
           <label for="feedback-phone">Номер</label>
-          <input id="feedback-phone" name="phone" type="tel">
+          <input id="feedback-phone" name="phone" type="tel" aria-describedby="feedback-phone-error">
+          <p id="feedback-phone-error" class="error" aria-live="polite"></p>
         </div>
         <div>
           <label for="feedback-message">Сообщение</label>
