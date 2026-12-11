@@ -1,5 +1,15 @@
 "use strict";
 
+const tips = [
+  "Записывайте траты сразу после покупки.",
+  "Проверяйте расходы по категориям.",
+  "Сохраняйте чеки для точного учёта.",
+  "Сравнивайте траты с бюджетом.",
+  "Записывайте даже небольшие покупки.",
+  "Раз в неделю открывайте отчёт за месяц."
+];
+let tipIndex = 0;
+
 const STORAGE_KEY = "rashody";
 const initialCategories = ["Еда", "Транспорт", "Дом"];
 const byId = (id) => document.getElementById(id);
@@ -17,17 +27,21 @@ function showGreeting() {
   } else {
     greeting = "Добрый вечер";
   }
-  const tips = [
-    "Записывайте траты сразу после покупки.",
-    "Проверяйте расходы по категориям.",
-    "Сохраняйте чеки для точного учёта.",
-    "Сравнивайте траты с бюджетом.",
-    "Записывайте даже небольшие покупки.",
-    "Раз в неделю открывайте отчёт за месяц."
-  ];
+  tipIndex = Math.floor(Math.random() * tips.length);
   byId("greeting").textContent = greeting;
-  byId("daily-tip").textContent = `Совет дня: ${tips[Math.floor(Math.random() * tips.length)]}`;
+  byId("daily-tip").textContent = `Совет дня: ${tips[tipIndex]}`;
 }
+
+// Показывает следующий совет по кругу.
+function showNextTip() {
+  tipIndex += 1;
+  if (tipIndex >= tips.length) {
+    tipIndex = 0;
+  }
+  byId("daily-tip").textContent = `Совет дня: ${tips[tipIndex]}`;
+}
+
+byId("next-tip").addEventListener("click", showNextTip);
 
 let data = { categories: [...initialCategories], expenses: [], budgets: [] };
 let storageReadable = true;
