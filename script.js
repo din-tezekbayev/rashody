@@ -878,11 +878,37 @@ function render() {
   }));
 }
 
-// Показывает подтверждение и очищает форму обратной связи.
+// Возвращает ошибку имени и фамилии или пустую строку.
+function getFeedbackNameError() {
+  const name = byId("feedback-name").value.trim();
+  if (!name) return "Введите имя и фамилию";
+  if (name.length > 100) return "Имя и фамилия — не более 100 символов";
+  if (!/^[\p{Script=Latin}\p{Script=Cyrillic}]+(?:-[\p{Script=Latin}\p{Script=Cyrillic}]+)*(?: +[\p{Script=Latin}\p{Script=Cyrillic}]+(?:-[\p{Script=Latin}\p{Script=Cyrillic}]+)*)*$/u.test(name)) {
+    return "Введите имя и фамилию буквами. При необходимости используйте дефис";
+  }
+  if (!name.includes(" ")) return "Введите имя и фамилию";
+  return "";
+}
+
+// Убирает ошибку имени после исправления поля.
+byId("feedback-name").addEventListener("input", () => {
+  if (byId("feedback-name-error").textContent && !getFeedbackNameError()) {
+    byId("feedback-name-error").textContent = "";
+    byId("feedback-name").removeAttribute("aria-invalid");
+  }
+});
+
+// Проверяет имя и сохраняет ввод до готовности остальных проверок.
 byId("feedback-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  byId("feedback-status").textContent = "Спасибо, сообщение получено";
-  event.currentTarget.reset();
+  const error = getFeedbackNameError();
+  byId("feedback-name-error").textContent = error;
+  if (error) {
+    byId("feedback-name").setAttribute("aria-invalid", "true");
+    byId("feedback-name").focus();
+  } else {
+    byId("feedback-name").removeAttribute("aria-invalid");
+  }
 });
 
 expenseForm.addEventListener("submit", (event) => {

@@ -127,7 +127,8 @@
       <form id="feedback-form" class="mt-4 grid gap-4" novalidate>
         <div>
           <label for="feedback-name">Имя</label>
-          <input id="feedback-name" name="name" type="text">
+          <input id="feedback-name" name="name" type="text" aria-describedby="feedback-name-error">
+          <p id="feedback-name-error" class="error" aria-live="polite"></p>
         </div>
         <div>
           <label for="feedback-contact">E-mail</label>
