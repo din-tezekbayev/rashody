@@ -142,7 +142,8 @@
         </div>
         <div>
           <label for="feedback-message">Сообщение</label>
-          <textarea id="feedback-message" name="message" rows="4"></textarea>
+          <textarea id="feedback-message" name="message" rows="4" aria-describedby="feedback-message-error"></textarea>
+          <p id="feedback-message-error" class="error" aria-live="polite"></p>
         </div>
         <button class="w-fit" type="submit">Отправить</button>
       </form>

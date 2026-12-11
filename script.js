@@ -911,6 +911,11 @@ function getFeedbackPhoneError() {
   return "";
 }
 
+// Возвращает ошибку длины сообщения или пустую строку.
+function getFeedbackMessageError() {
+  return byId("feedback-message").value.length > 300 ? "Сообщение — не более 300 символов" : "";
+}
+
 // Форматирует цифры телефона и сохраняет положение курсора.
 function formatFeedbackPhone() {
   const field = byId("feedback-phone");
@@ -974,15 +979,26 @@ byId("feedback-phone").addEventListener("input", () => {
   }
 });
 
-// Проверяет поля и сохраняет ввод до готовности остальных проверок.
+// Убирает ошибку сообщения после исправления поля.
+byId("feedback-message").addEventListener("input", () => {
+  if (byId("feedback-message-error").textContent && !getFeedbackMessageError()) {
+    byId("feedback-message-error").textContent = "";
+    byId("feedback-message").removeAttribute("aria-invalid");
+  }
+});
+
+// Проверяет поля и показывает подтверждение при успешном заполнении.
 byId("feedback-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const nameError = getFeedbackNameError();
   const contactError = getFeedbackContactError();
   const phoneError = getFeedbackPhoneError();
+  const messageError = getFeedbackMessageError();
+  byId("feedback-status").textContent = "";
   byId("feedback-name-error").textContent = nameError;
   byId("feedback-contact-error").textContent = contactError;
   byId("feedback-phone-error").textContent = phoneError;
+  byId("feedback-message-error").textContent = messageError;
   if (nameError) {
     byId("feedback-name").setAttribute("aria-invalid", "true");
   } else {
@@ -998,12 +1014,22 @@ byId("feedback-form").addEventListener("submit", (event) => {
   } else {
     byId("feedback-phone").removeAttribute("aria-invalid");
   }
+  if (messageError) {
+    byId("feedback-message").setAttribute("aria-invalid", "true");
+  } else {
+    byId("feedback-message").removeAttribute("aria-invalid");
+  }
   if (nameError) {
     byId("feedback-name").focus();
   } else if (contactError) {
     byId("feedback-contact").focus();
   } else if (phoneError) {
     byId("feedback-phone").focus();
+  } else if (messageError) {
+    byId("feedback-message").focus();
+  } else {
+    byId("feedback-status").textContent = "Спасибо, сообщение получено";
+    event.currentTarget.reset();
   }
 });
 
