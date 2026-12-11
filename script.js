@@ -394,13 +394,12 @@ function load() {
     if (!parsed || !Array.isArray(parsed.categories) || !Array.isArray(parsed.expenses) ||
       !initialCategories.every((name) => parsed.categories.includes(name)) ||
       !parsed.categories.every((name) => typeof name === "string" && name.trim()) ||
-      !parsed.expenses.every((expense) => expense && Number.isSafeInteger(expense.amount) && expense.amount > 0 &&
+      !parsed.expenses.every((expense) => expense &&
         parsed.categories.includes(expense.category) && typeof expense.date === "string" && validDate(expense.date) &&
         typeof expense.comment === "string" && (expense.currency === undefined || ["KZT", "USD"].includes(expense.currency)))) {
       throw new Error("Invalid saved data");
     }
     parsed.expenses = parsed.expenses.map((expense) => ({ ...expense, currency: expense.currency === undefined ? "KZT" : expense.currency }));
-    if (!Object.values(totals(parsed.expenses)).every(Number.isSafeInteger)) throw new Error("Invalid saved total");
     if (parsed.budgets === undefined) parsed.budgets = [];
     if (!Array.isArray(parsed.budgets)) throw new Error("Invalid budgets");
     const budgetKeys = new Set();
@@ -884,13 +883,10 @@ expenseForm.addEventListener("submit", (event) => {
   if (expenseForm.hidden || !byId("expense-dialog").open || !storageReadable) return;
   byId("expense-storage-error").hidden = true;
   const currency = byId("currency").value;
-  const amount = parseAmount(byId("amount").value, currency);
+  const amount = Number(byId("amount").value.replace(/[   ]/g, ""));
   const category = byId("category").value;
   const date = byId("date").value;
-  const amountError = amount === null
-    ? currency === "USD" ? "Введите положительную сумму в долларах, не более двух знаков после запятой." : "Введите положительную сумму в целых тенге, например 5 000."
-    : !Number.isSafeInteger(totals(data.expenses)[currency] + amount)
-      ? "Сумма слишком велика для точного расчёта итога." : "";
+  const amountError = "";
   fieldError("amount", amountError);
   fieldError("currency", ["KZT", "USD"].includes(currency) ? "" : "Выберите валюту.");
   fieldError("category", data.categories.includes(category) ? "" : "Выберите категорию.");
