@@ -1,9 +1,7 @@
 import { useState } from 'react'
-import ExpenseDialog from './components/ExpenseDialog.jsx'
-import ExpenseRow from './components/ExpenseRow.jsx'
 import BudgetSection from './components/BudgetSection.jsx'
-import CategoryDialog from './components/CategoryDialog.jsx'
-import { Card, CardContent } from './components/ui/card.jsx'
+import HistorySection from './components/HistorySection.jsx'
+import ReportSection from './components/ReportSection.jsx'
 
 const storageKey = 'rashody'
 const emptyData = { categories: ['Еда', 'Транспорт', 'Дом'], expenses: [], budgets: [] }
@@ -40,10 +38,6 @@ function App() {
   const [error, setError] = useState(initial.error)
   const today = new Date()
   const month = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`
-  const monthExpenses = data.expenses.filter((expense) => expense.date.startsWith(month))
-  const total = monthExpenses.filter((expense) => (expense.currency ?? 'KZT') === 'KZT').reduce((sum, expense) => sum + expense.amount, 0)
-  const dollars = monthExpenses.filter((expense) => expense.currency === 'USD').reduce((sum, expense) => sum + expense.amount, 0)
-
   function saveData(next) {
     try {
       localStorage.setItem(storageKey, JSON.stringify(next))
@@ -78,10 +72,8 @@ function App() {
         <div className="grid items-start gap-6 md:grid-cols-[340px_minmax(0,1fr)]">
           <BudgetSection data={data} month={month} onSave={(budgets) => saveData({ ...data, budgets })} disabled={Boolean(initial.error)} />
           <div className="grid gap-6">
-            <Card><CardContent><section><h2 className="text-xl font-bold">Отчёт за месяц</h2><p className="mt-3">Итого: {money(total)} · {money(dollars, 'USD')}</p></section></CardContent></Card>
-            <Card><CardContent><section><div className="flex items-center justify-between gap-4"><h2 className="text-xl font-bold">Список трат</h2><ExpenseDialog categories={data.categories} onAdd={addExpense} onCreateCategory={addCategory} disabled={Boolean(initial.error)} /></div><div className="mt-3"><CategoryDialog categories={data.categories} onCreate={addCategory} disabled={Boolean(initial.error)} /></div>
-              {data.expenses.length === 0 ? <p className="py-8 text-center text-on-surface-variant">Пока нет трат</p> : <ul className="mt-4 divide-y">{data.expenses.map((expense, index) => <ExpenseRow key={`${expense.date}-${index}`} expense={expense} categories={data.categories} styles={data.categoryStyles} />)}</ul>}
-            </section></CardContent></Card>
+            <ReportSection data={data} month={month} />
+            <HistorySection data={data} onAdd={addExpense} onCreateCategory={addCategory} disabled={Boolean(initial.error)} />
           </div>
         </div>
         <footer className="mt-6 text-sm text-on-surface-variant">Данные сохраняются в этом браузере.</footer>
