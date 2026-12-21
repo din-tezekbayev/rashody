@@ -16,6 +16,7 @@ export default function CategoryDialog({ categories, onCreate, disabled, onSelec
 
   function submit(event) {
     event.preventDefault()
+    event.stopPropagation()
     const trimmed = name.trim().replace(/\s+/g, ' ')
     if (!trimmed) { setError('Введите название категории.'); document.getElementById('new-category-name').focus(); return }
     const existing = categories.find((item) => item.toLocaleLowerCase('ru').trim() === trimmed.toLocaleLowerCase('ru'))
@@ -26,8 +27,8 @@ export default function CategoryDialog({ categories, onCreate, disabled, onSelec
     setName(''); setError(''); setOpen(false)
   }
 
-  return <Dialog open={open} onOpenChange={setOpen}><DialogTrigger asChild><Button type="button" variant="outline" className="min-h-12" disabled={disabled}>+ Категория</Button></DialogTrigger><DialogContent className="max-h-[90vh] overflow-y-auto" showCloseButton={false}><DialogTitle>Новая категория</DialogTitle><DialogDescription>Выберите название, цвет и значок.</DialogDescription><form onSubmit={submit} className="grid gap-4" noValidate>
-    <div className="rounded-lg border p-4" style={{ borderColor: color }}><span className="font-semibold" style={{ color }}>{name.trim() || 'Название категории'}</span><p className="text-sm">Значок: {icons.find(([value]) => value === icon)?.[1]}</p></div>
+  return <Dialog open={open} onOpenChange={setOpen}><DialogTrigger asChild><Button type="button" variant="outline" className="min-h-12" disabled={disabled}>+ Категория</Button></DialogTrigger><DialogContent className="max-h-[90vh] overflow-y-auto"><DialogTitle>Новая категория</DialogTitle><DialogDescription>Выберите название, цвет и значок.</DialogDescription><form onSubmit={submit} className="grid gap-4" noValidate>
+    <div className="rounded-lg border p-4" style={{ borderColor: color }}><span className="break-words font-semibold">{name.trim() || 'Название категории'}</span><p className="text-sm">Значок: {icons.find(([value]) => value === icon)?.[1]}</p></div>
     <div className="grid gap-2"><Label htmlFor="new-category-name">Название</Label><Input id="new-category-name" className="min-h-12" value={name} onChange={(event) => setName(event.target.value)} /></div>
     <fieldset><legend className="mb-2 font-semibold">Цвет</legend><div className="flex flex-wrap gap-2">{colors.map((item) => <button key={item} type="button" className="h-12 w-12 rounded-full border-2" style={{ backgroundColor: item, borderColor: color === item ? '#202124' : 'transparent' }} onClick={() => setColor(item)} aria-label={`Цвет ${item}`} aria-pressed={color === item} />)}</div></fieldset>
     <div className="grid gap-2"><Label htmlFor="category-color">Свой цвет</Label><Input id="category-color" className="min-h-12" value={color} onChange={(event) => setColor(event.target.value)} /></div>
