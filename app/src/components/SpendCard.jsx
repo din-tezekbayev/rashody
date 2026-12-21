@@ -1,4 +1,5 @@
 function SpendCard({ category, amount, date, comment }) {
+  
   const formattedAmount = Number.isFinite(amount)
     ? `${amount.toLocaleString('ru-RU', { maximumFractionDigits: 0 })} ₸`
     : '—'
